@@ -13,7 +13,7 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.database.connection import Base
+from app.db.base import Base
 
 if TYPE_CHECKING:
     from app.models.user import SysUser

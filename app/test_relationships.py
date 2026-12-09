@@ -1,7 +1,7 @@
 
 from sqlalchemy.orm import configure_mappers
 
-from app.database.connection import Base
+from app.db.base import Base
 import app.models
 
 # 配置所有ORM关系

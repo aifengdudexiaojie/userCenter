@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 from datetime import datetime
-
+from app.db.base import Base
 from sqlalchemy import (
     BigInteger,
     String,
@@ -15,7 +15,6 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
-from app.database.connection import Base
 
 if TYPE_CHECKING:
     from app.models.role_permission import SysRolePermission
