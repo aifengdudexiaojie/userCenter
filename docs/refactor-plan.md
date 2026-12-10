@@ -283,6 +283,7 @@ git tag -l
 **目的**：`.env` 里的明文口令已经裸放了一段时间，且接下来要长期使用，先换掉。
 
 **操作 1：改口令**（用一个临时脚本执行，注意 `ALTER USER` 需要超级用户，本机 `postgres` 是超级用户）
+
 ```powershell
 $env:PYTHONPATH="D:\project\userCenter"
 $code = @'
@@ -301,6 +302,7 @@ DATABASE_URL=postgresql://postgres:<新口令>@localhost:5432/userCenter
 ```
 
 **验证**
+
 ```powershell
 .\.venv\Scripts\alembic.exe current
 ```
@@ -330,6 +332,7 @@ $code | .\.venv\Scripts\python.exe -
 **目的**：轮换只解决"以后"，还要确认历史里没有。
 
 **操作**
+
 ```powershell
 git log --all --stat -- .env
 git grep -n "postgres:" $(git rev-list --all)
@@ -344,6 +347,7 @@ git grep -n "postgres:" $(git rev-list --all)
 ### 0.9 Phase 0 门禁
 
 **操作**
+
 ```powershell
 .\.venv\Scripts\python.exe -m app.test_models
 .\.venv\Scripts\python.exe -m app.test_relationships
@@ -832,6 +836,7 @@ class StatusMixin:
 ### 3.3 改造 `sys_user`（一个提交）
 
 **操作**：`app/models/user.py` 改为继承 `PKMixin, TimestampMixin, SoftDeleteMixin, StatusMixin, Base`，删除文件中重复的 `id`、`status`、`created_at`、`updated_at`、`deleted_at` 五处定义。改造后结构：
+
 ```python
 class SysUser(PKMixin, TimestampMixin, SoftDeleteMixin, StatusMixin, Base):
     __tablename__ = "sys_user"
@@ -855,6 +860,7 @@ class SysUser(PKMixin, TimestampMixin, SoftDeleteMixin, StatusMixin, Base):
 ```
 
 **验证**
+
 ```powershell
 .\.venv\Scripts\python.exe scripts\schema_snapshot.py > backup\schema_tmp.txt
 Compare-Object (Get-Content backup\schema_before.txt) (Get-Content backup\schema_tmp.txt)
@@ -933,6 +939,7 @@ Compare-Object (Get-Content backup\schema_before.txt) (Get-Content backup\schema
 **目的**：库里存 `smallint`，代码里不写魔数；DB 层同时拦住非法值。
 
 **操作 1**：新建 `app/models/enums.py`：
+
 ```python
 from enum import IntEnum
 
@@ -990,6 +997,7 @@ Compare-Object (Get-Content backup\schema_before.txt) (Get-Content backup\schema
 **目的**：注销（软删）后账号可以重新注册，同时未注销时仍然唯一。
 
 **操作**：三张表的 `unique=True` 去掉，`__table_args__` 加：
+
 ```python
     __table_args__ = (
         Index(

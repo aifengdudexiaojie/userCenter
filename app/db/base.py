@@ -1,3 +1,14 @@
+"""数据库模型基类与约束命名约定。
+
+本文件职责：
+    提供所有 ORM 模型共用的 Base 与统一的约束/索引命名规则。
+    只依赖 SQLAlchemy，不读配置、不建 engine —— 因此导入模型不需要 .env。
+
+数据流：
+    上游：SQLAlchemy 的 DeclarativeBase / MetaData。
+    下游：app/models/*.py 继承 Base；app/db/session.py 不参与本文件；
+          alembic/env.py 通过 Base.metadata 拿到全部表定义。
+"""
 from sqlalchemy import MetaData
 from sqlalchemy.orm import DeclarativeBase
 
