@@ -15,12 +15,14 @@ from sqlalchemy import (
 )
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
+from app.models.base import CreatedAtMixin, PKMixin, StatusMixin
+
 
 if TYPE_CHECKING:
     from app.models.role_permission import SysRolePermission
 
 
-class SysPermission(Base):
+class SysPermission(PKMixin, CreatedAtMixin, StatusMixin, Base):
     __tablename__ = "sys_permission"
 
     # 主键
@@ -82,15 +84,7 @@ class SysPermission(Base):
         back_populates="permission"
     )
 
-    # 数据库约束
     __table_args__ = (
-        CheckConstraint(
-            "permission_type IN ('view', 'query', 'operate')",
-            name="ck_permission_type"
-        ),
-        UniqueConstraint(
-            "module",
-            "permission_type",
-            name="uk_permission_module_type"
-        ),
+        CheckConstraint("permission_type IN ('view', 'query', 'operate')", name="permission_type"),
+        UniqueConstraint("module", "permission_type"),
     )

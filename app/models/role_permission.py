@@ -74,7 +74,6 @@ class SysRolePermission(Base):
     __table_args__ = (
         UniqueConstraint(
             "role_id",
-            "permission_id",
-            name="uk_role_permission"
+            "permission_id"
         ),
     )

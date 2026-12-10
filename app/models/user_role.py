@@ -14,13 +14,14 @@ from sqlalchemy import (
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.base import CreatedAtMixin, PKMixin
 
 if TYPE_CHECKING:
     from app.models.user import SysUser
     from app.models.role import SysRole
 
 
-class SysUserRole(Base):
+class SysUserRole(PKMixin, CreatedAtMixin, Base):
     __tablename__ = "sys_user_role"
 
     # 主键
@@ -76,7 +77,6 @@ class SysUserRole(Base):
     __table_args__ = (
         UniqueConstraint(
             "user_id",
-            "role_id",
-            name="uk_user_role"
+            "role_id"
         ),
     )

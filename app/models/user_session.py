@@ -19,12 +19,13 @@ from sqlalchemy.dialects.postgresql import INET
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
+from app.models.base import CreatedAtMixin, PKMixin, StatusMixin
 
 if TYPE_CHECKING:
     from app.models.user import SysUser
 
 
-class SysUserSession(Base):
+class SysUserSession(PKMixin, CreatedAtMixin, StatusMixin, Base):
     __tablename__ = "sys_user_session"
 
     # 主键：UUID
@@ -112,6 +113,5 @@ class SysUserSession(Base):
 
     # 索引
     __table_args__ = (
-        Index("idx_session_user_id", "user_id"),
-        Index("idx_session_expires_at", "expires_at"),
+        
     )
