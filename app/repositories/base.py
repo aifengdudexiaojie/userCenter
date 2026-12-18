@@ -8,6 +8,9 @@
     上游：app/db/session.py 借出 Session（由 api 层注入）。
     下游：app/repositories/user_repo.py 等子类继承并补充专属查询；
           查询结果交给 app/services/*.py 做业务判断。
+
+：统一处理一些类似 软删除中的 deleted_at is null的过滤 还包括分页 排序等操作
+完成sql的拼写 并把结果以ORM对象的形式返回
 """
 from sqlalchemy import select
 from sqlalchemy.orm import Session

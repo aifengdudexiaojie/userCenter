@@ -14,8 +14,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from app.db.base import Base  # noqa: E402
 import app.models  # noqa: E402,F401  确保所有表已注册
+from app.db.base import Base  # noqa: E402
 
 
 def yes_no(value: bool) -> str:
@@ -28,7 +28,8 @@ def main() -> None:
         for col in sorted(table.columns, key=lambda c: c.name):
             default = "-" if col.server_default is None else str(col.server_default.arg)
             print(
-                f"  COL {col.name} type={col.type} nullable={yes_no(col.nullable)} default={default}"
+                f"  COL {col.name} type={col.type} "
+                f"nullable={yes_no(col.nullable)} default={default}"
             )
         for con in sorted(table.constraints, key=lambda c: (type(c).__name__, c.name or "")):
             cols = getattr(con, "columns", None)
@@ -41,7 +42,8 @@ def main() -> None:
             where = idx.dialect_options["postgresql"].get("where")
             print(
                 f"  IDX {idx.name} unique={yes_no(idx.unique)} "
-                f"cols={','.join(c.name for c in idx.columns)} where={where if where is not None else '-'}"
+                f"cols={','.join(c.name for c in idx.columns)} "
+                f"where={where if where is not None else '-'}"
             )
 
 

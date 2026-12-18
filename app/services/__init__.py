@@ -7,6 +7,8 @@
     上游：app/api/deps.py 注入的 Session。
     下游：app/api/v1/*.py 调用具体服务方法。
 """
+from app.services.auth_service import AuthService
+from app.services.rbac_service import RbacService
 from app.services.user_service import UserService
 
-__all__ = ["UserService"]
+__all__ = ["AuthService", "RbacService", "UserService"]
