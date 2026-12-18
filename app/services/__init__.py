@@ -8,6 +8,7 @@
     下游：app/api/v1/*.py 调用具体服务方法。
 """
 from app.services.auth_service import AuthService
+from app.services.rbac_service import RbacService
 from app.services.user_service import UserService
 
-__all__ = ["AuthService", "UserService"]
+__all__ = ["AuthService", "RbacService", "UserService"]

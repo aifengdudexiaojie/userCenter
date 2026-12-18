@@ -9,9 +9,11 @@
 """
 from fastapi import APIRouter
 
-from app.api.v1 import admin, auth, users
+from app.api.v1 import admin, auth, rbac, users
 
 api_router = APIRouter()
 api_router.include_router(users.router)
 api_router.include_router(auth.router)
 api_router.include_router(admin.router)
+# RBAC 管理：角色/权限/授权关系（见 app/api/v1/rbac.py）
+api_router.include_router(rbac.router)

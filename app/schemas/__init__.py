@@ -10,14 +10,28 @@
 """
 from app.schemas.auth import LoginRequest, LogoutRequest, RefreshRequest, TokenOut
 from app.schemas.common import Message
+from app.schemas.rbac import (
+    PermissionCreate,
+    PermissionOut,
+    RoleCreate,
+    RoleOut,
+    RolePermissionUpdate,
+    UserRoleUpdate,
+)
 from app.schemas.user import UserCreate, UserOut
 
 __all__ = [
     "LoginRequest",
     "LogoutRequest",
     "Message",
+    "PermissionCreate",
+    "PermissionOut",
     "RefreshRequest",
+    "RoleCreate",
+    "RoleOut",
+    "RolePermissionUpdate",
     "TokenOut",
     "UserCreate",
     "UserOut",
+    "UserRoleUpdate",
 ]
