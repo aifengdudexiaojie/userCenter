@@ -11,7 +11,7 @@
 """
 from fastapi import APIRouter, status
 
-from app.api.deps import DbSession
+from app.api.deps import CurrentUser, DbSession
 from app.schemas.user import UserCreate, UserOut
 from app.services.user_service import UserService
 
@@ -25,6 +25,6 @@ def create_user(payload: UserCreate, db: DbSession) -> UserOut:
 
 
 @router.get("", response_model=list[UserOut])
-def list_users(db: DbSession) -> list[UserOut]:
-    """列出未删除用户。"""
+def list_users(db: DbSession, current_user: CurrentUser) -> list[UserOut]:
+    """列出未删除用户；需要登录（CurrentUser 依赖会先校验 token 与账号状态）。"""
     return UserService(db).list_users()
